@@ -1,33 +1,32 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crazy Ludo</title>
-<style>
-body{font-family:Arial;text-align:center;background:#1a1a2e;color:white;padding:20px}
-h1{color:#ffd700;font-size:42px}
-button{background:#e94560;color:white;border:0;padding:16px 34px;font-size:22px;border-radius:30px;margin:10px}
-#dice{font-size:90px;margin:20px}
-.box{background:#16213e;padding:15px;border-radius:15px;margin:15px}
-</style>
-</head>
-<body>
-<h1>🎲 Crazy Ludo</h1>
-<div class="box">💎 Diamond: <b id="dia">0</b> &nbsp; 🪙 Coins: <b>1000</b></div>
-<div id="dice">🎲</div>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crazy Ludo</title><style>
+body{font-family:Arial;background:#1a1a2e;color:#fff;text-align:center;margin:5px}
+#board{display:grid;grid-template-columns:repeat(15,1fr);width:96vw;height:96vw;max-width:520px;max-height:520px;margin:auto;background:#fff;border:3px solid #000}
+.c{border:1px solid #bbb;display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
+.tok{width:18px;height:18px;border-radius:50%;border:2px solid #fff;cursor:pointer}
+button{background:#e94560;color:#fff;border:0;padding:13px 26px;font-size:19px;border-radius:25px;margin:8px}
+input{padding:11px;border-radius:20px;border:0;width:110px;text-align:center;font-size:17px}
+</style></head><body>
+<h2>🎲 Crazy Ludo</h2>
+<div>💎 <b>0</b> 🪙 1000 Room: <b id="room">----</b></div>
+<div><button onclick="createRoom()">Room Banao</button>
+<input id="code" placeholder="Code"><button onclick="joinRoom()">Join Karo</button></div>
+<div id="board"></div><h3 id="turn"></h3>
+<div id="dice" style="font-size:55px">🎲</div>
 <button onclick="roll()">Dice Phenko</button>
-<button onclick="buy()">💎 Diamond Kharido</button>
-<p id="msg">Khel shuru karo!</p>
+<p id="msg">6 aaye to goti bahar niklegi, goti par dabao</p>
 <script>
-let faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
-function roll(){
- let n=Math.floor(Math.random()*6);
- document.getElementById('dice').innerText=faces[n];
- document.getElementById('msg').innerText='Tumhe mila: '+(n+1)+(n==5?' 🔥 Chhakka! Dobara phenko':'');
-}
-function buy(){
- alert('Diamond kharidne ke liye JazzCash par paisa bhejo, phir screenshot bhejo');
-}
-</script>
-</body>
-</html>
+const path=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
+const home=[[[7,1],[7,2],[7,3],[7,4],[7,5]],[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]],[[13,7],[12,7],[11,7],[10,7],[9,7]]];
+const base=[[[2,2],[2,3],[3,2],[3,3]],[[2,11],[2,12],[3,11],[3,12]],[[11,11],[11,12],[12,11],[12,12]],[[11,2],[11,3],[12,2],[12,3]]];
+const colors=['red','green','gold','blue'],names=['Laal','Hara','Peela','Neela'],start=[0,13,26,39];
+let pos=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]],turn=0,dice=0,rolled=false;
+function cc(r,c){if(r<6&&c<6)return'#ffcccc';if(r<6&&c>8)return'#ccffcc';if(r>8&&c>8)return'#ffffcc';if(r>8&&c<6)return'#ccccff';
+if(r==7&&c>0&&c<6)return'red';if(c==7&&r>0&&r<6)return'green';if(r==7&&c>8&&c<14)return'gold';if(c==7&&r>8&&r<14)return'blue';
+if(r>=6&&r<=8&&c>=6&&c<=8)return'#ffd700';let i=path.findIndex(p=>p[0]==r&&p[1]==c);
+if(i==0)return'red';if(i==13)return'green';if(i==26)return'gold';if(i==39)return'blue';return'#fff'}
+function draw(){let b=document.getElementById('board');b.innerHTML='';
+for(let r=0;r<15;r++)for(let c=0;c<15;c++){let d=document.createElement('div');d.className='c';d.style.background=cc(r,c);
+for(let p=0;p<4;p++)for(let t=0;t<4;t++){let v=pos[p][t],xy=v==-1?base[p][t]:v==56?[7,7]:v>=51?home[p][v-51]:path[(start[p]+v)%52];
+if(xy[0]==r&&xy[1]==c){let s=document.createElement('div');s.className='tok';s.style.background=colors[p];s.onclick=()=>move(p,t);d.appendChild(s)}}
+b.appendChild(d)}let e=document.getElementById('turn');e.innerText=names[turn]+' ki baari';e.style
