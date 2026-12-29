@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crazy Ludo</title>
+<style>
+body{font-family:Arial;text-align:center;background:#1a1a2e;color:white;padding:20px}
+h1{color:#ffd700;font-size:42px}
+button{background:#e94560;color:white;border:0;padding:16px 34px;font-size:22px;border-radius:30px;margin:10px}
+#dice{font-size:90px;margin:20px}
+.box{background:#16213e;padding:15px;border-radius:15px;margin:15px}
+</style>
+</head>
+<body>
+<h1>🎲 Crazy Ludo</h1>
+<div class="box">💎 Diamond: <b id="dia">0</b> &nbsp; 🪙 Coins: <b>1000</b></div>
+<div id="dice">🎲</div>
+<button onclick="roll()">Dice Phenko</button>
+<button onclick="buy()">💎 Diamond Kharido</button>
+<p id="msg">Khel shuru karo!</p>
+<script>
+let faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+function roll(){
+ let n=Math.floor(Math.random()*6);
+ document.getElementById('dice').innerText=faces[n];
+ document.getElementById('msg').innerText='Tumhe mila: '+(n+1)+(n==5?' 🔥 Chhakka! Dobara phenko':'');
+}
+function buy(){
+ alert('Diamond kharidne ke liye JazzCash par paisa bhejo, phir screenshot bhejo');
+}
+</script>
+</body>
+</html>
